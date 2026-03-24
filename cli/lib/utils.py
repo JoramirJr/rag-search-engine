@@ -1,6 +1,8 @@
 import json
 import string
 
+from nltk.stem import PorterStemmer
+
 def load_movies() -> list[dict]:
     with open("data/movies.json", "r") as f:
         data = json.load(f)
@@ -21,10 +23,10 @@ def clean_text(text: str) -> list[str]:
     without_punctuation = remove_punctuation(text).lower()
     return tokenize(without_punctuation)
 
-def has_matching_token(query_tokens: list[str], movie_tokens: list[str]) -> bool:
+def has_matching_token(query_tokens: list[str], movie_tokens: list[str], stemmer: PorterStemmer) -> bool:
     for query_token in query_tokens:
         for movie_token in movie_tokens:
-            if query_token in movie_token:
+            if stemmer.stem(query_token) in stemmer.stem(movie_token):
                 return True
     return False
 
